@@ -1,0 +1,349 @@
+admin> switched to db escola
+escola> 
+escola> 
+1) Buscar todos os alunos
+
+escola> [
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b3'),
+    nome: 'João Silva',
+    idade: 20,
+    curso: 'ADS',
+    notas: [
+      7,
+      8,
+      9
+    ],
+    endereco: {
+      cidade: 'Maricá',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b4'),
+    nome: 'Maria Souza',
+    idade: 22,
+    curso: 'ADS',
+    notas: [
+      9,
+      8,
+      10
+    ],
+    endereco: {
+      cidade: 'Niterói',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b5'),
+    nome: 'Pedro Lima',
+    idade: 23,
+    curso: 'SI',
+    notas: [
+      6,
+      7,
+      8
+    ],
+    endereco: {
+      cidade: 'São Gonçalo',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b6'),
+    nome: 'Ana Costa',
+    idade: 21,
+    curso: 'Engenharia',
+    notas: [
+      10,
+      9,
+      8
+    ],
+    endereco: {
+      cidade: 'Rio de Janeiro',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b7'),
+    nome: 'Lucas Pereira',
+    idade: 24,
+    curso: 'SI',
+    notas: [
+      7,
+      6,
+      9
+    ],
+    endereco: {
+      cidade: 'Itaboraí',
+      estado: 'RJ'
+    }
+  }
+]
+
+escola> 
+escola> 
+2) Buscar alunos do curso "ADS"
+
+escola> [
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b3'),
+    nome: 'João Silva',
+    idade: 20,
+    curso: 'ADS',
+    notas: [
+      7,
+      8,
+      9
+    ],
+    endereco: {
+      cidade: 'Maricá',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b4'),
+    nome: 'Maria Souza',
+    idade: 22,
+    curso: 'ADS',
+    notas: [
+      9,
+      8,
+      10
+    ],
+    endereco: {
+      cidade: 'Niterói',
+      estado: 'RJ'
+    }
+  }
+]
+
+escola> 
+escola> 
+3) Buscar alunos com idade maior que 21
+
+escola> [
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b4'),
+    nome: 'Maria Souza',
+    idade: 22,
+    curso: 'ADS',
+    notas: [
+      9,
+      8,
+      10
+    ],
+    endereco: {
+      cidade: 'Niterói',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b5'),
+    nome: 'Pedro Lima',
+    idade: 23,
+    curso: 'SI',
+    notas: [
+      6,
+      7,
+      8
+    ],
+    endereco: {
+      cidade: 'São Gonçalo',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b7'),
+    nome: 'Lucas Pereira',
+    idade: 24,
+    curso: 'SI',
+    notas: [
+      7,
+      6,
+      9
+    ],
+    endereco: {
+      cidade: 'Itaboraí',
+      estado: 'RJ'
+    }
+  }
+]
+
+escola> 
+escola> 
+4) Atualizar a idade de um aluno (João Silva para 21)
+
+escola> | | | {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+escola> [
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b3'),
+    nome: 'João Silva',
+    idade: 21,
+    curso: 'ADS',
+    notas: [
+      7,
+      8,
+      9
+    ],
+    endereco: {
+      cidade: 'Maricá',
+      estado: 'RJ'
+    }
+  }
+]
+
+escola> 
+escola> 
+5) Adicionar uma nova nota a um aluno (Maria Souza recebe nota 10)
+
+escola> | | | {
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+
+escola> [
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b4'),
+    nome: 'Maria Souza',
+    idade: 22,
+    curso: 'ADS',
+    notas: [
+      9,
+      8,
+      10,
+      10
+    ],
+    endereco: {
+      cidade: 'Niterói',
+      estado: 'RJ'
+    }
+  }
+]
+
+escola> 
+escola> 
+6) Remover um aluno (Pedro Lima)
+
+escola> {
+  acknowledged: true,
+  deletedCount: 1
+}
+
+escola> [
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b3'),
+    nome: 'João Silva',
+    idade: 21,
+    curso: 'ADS',
+    notas: [
+      7,
+      8,
+      9
+    ],
+    endereco: {
+      cidade: 'Maricá',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b4'),
+    nome: 'Maria Souza',
+    idade: 22,
+    curso: 'ADS',
+    notas: [
+      9,
+      8,
+      10,
+      10
+    ],
+    endereco: {
+      cidade: 'Niterói',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b6'),
+    nome: 'Ana Costa',
+    idade: 21,
+    curso: 'Engenharia',
+    notas: [
+      10,
+      9,
+      8
+    ],
+    endereco: {
+      cidade: 'Rio de Janeiro',
+      estado: 'RJ'
+    }
+  },
+  {
+    _id: ObjectId('69deab01f5119d301d3d88b7'),
+    nome: 'Lucas Pereira',
+    idade: 24,
+    curso: 'SI',
+    notas: [
+      7,
+      6,
+      9
+    ],
+    endereco: {
+      cidade: 'Itaboraí',
+      estado: 'RJ'
+    }
+  }
+]
+
+escola> 
+escola> 
+7) Média de notas por aluno
+
+escola> | | | | | | | | [
+  {
+    nome: 'João Silva',
+    media: 8
+  },
+  {
+    nome: 'Maria Souza',
+    media: 9.25
+  },
+  {
+    nome: 'Ana Costa',
+    media: 9
+  },
+  {
+    nome: 'Lucas Pereira',
+    media: 7.333333333333333
+  }
+]
+
+escola> 
+escola> 
+8) Quantidade de alunos por curso
+
+escola> | | | | | | | | | | | | | | | | | [
+  {
+    quantidade: 2,
+    curso: 'ADS'
+  },
+  {
+    quantidade: 1,
+    curso: 'Engenharia'
+  },
+  {
+    quantidade: 1,
+    curso: 'SI'
+  }
+]
+
+escola> 

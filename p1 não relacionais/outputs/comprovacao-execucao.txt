@@ -1,0 +1,5 @@
+Data de execução: 2026-04-14 18:00:50 -03
+
+Container:
+NAMES            IMAGE     STATUS
+escola_mongodb   mongo:7   Up 6 minutes
